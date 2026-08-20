@@ -11,8 +11,14 @@ spec:
     path: k8s
   destination:
     server: https://kubernetes.default.svc
-    namespace: demo
+    # Each customer gets its own namespace. Sharing one namespace makes both
+    # Applications owners of the same react-app Deployment and Service, and they
+    # then report each other's ownership as drift — permanent OutOfSync on both.
+    namespace: customer-a
   syncPolicy:
     automated:
       prune: true
       selfHeal: true
+    syncOptions:
+      # The namespace is not created by anything else here, so ArgoCD makes it.
+      - CreateNamespace=true
