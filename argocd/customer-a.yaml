@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: react-demo-cust-1
+  namespace: argocd
+spec:
+  project: customers-project
+  source:
+    repoURL: https://github.com/parth-patel-roima/cloud_apps
+    targetRevision: HEAD
+    path: k8s
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: demo
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
